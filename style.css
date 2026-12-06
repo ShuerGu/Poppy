@@ -76,14 +76,12 @@ button.choice:active { transform: translateY(.25em); box-shadow: 0 0 0 var(--bar
 }
 #closing[hidden] { display: none; }
 #closing h1 { margin: 0 0 .2em; font-size: 1.5em; color: var(--ember); }
-#closing p { margin: 0; max-width: 36em; font-size: 0.75em; line-height: 1.5; color: var(--bark); }
+#closing p { margin: 0; margin-bottom: 1.2em; max-width: 36em; font-size: 0.75em; line-height: 1.5; color: var(--bark); }
 #again {
   margin-top: .6em; font: inherit; font-size: .9em; cursor: pointer; color: var(--bark);
   background: var(--paper); border: .18em solid var(--bark); border-radius: .8em; padding: .4em 1em;
 }
 #again:hover { background: var(--ember); color: #fff; }
-#closing p + p { margin-top: 1.2em; }       
-#closing p:last-of-type { margin-bottom: 1.5em; }  
 
 @media (prefers-reduced-motion: reduce) { #flame { animation: none; } }
 
