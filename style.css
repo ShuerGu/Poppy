@@ -82,6 +82,8 @@ button.choice:active { transform: translateY(.25em); box-shadow: 0 0 0 var(--bar
   background: var(--paper); border: .18em solid var(--bark); border-radius: .8em; padding: .4em 1em;
 }
 #again:hover { background: var(--ember); color: #fff; }
+#closing p + p { margin-top: 1.2em; }       
+#closing p:last-of-type { margin-bottom: 1.5em; }  
 
 @media (prefers-reduced-motion: reduce) { #flame { animation: none; } }
 
