@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("fonts/PatrickHand-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
 :root {
   --wall: #fcd38b; --bark: #4b2e20; --ember: #f2662b; --paper: #fff4dc;
   font-family: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
@@ -82,6 +88,7 @@ button.choice:active { transform: translateY(.25em); box-shadow: 0 0 0 var(--bar
   background: var(--paper); border: .18em solid var(--bark); border-radius: .8em; padding: .4em 1em;
 }
 #again:hover { background: var(--ember); color: #fff; }
+button { font-family: inherit; }
 
 @media (prefers-reduced-motion: reduce) { #flame { animation: none; } }
 
