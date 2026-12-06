@@ -1,0 +1,87 @@
+:root {
+  --wall: #fcd38b; --bark: #4b2e20; --ember: #f2662b; --paper: #fff4dc;
+  font-family: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bark); color: var(--bark); }
+body { min-height: 100vh; display: grid; place-items: center; padding: 10px; }
+
+/* the whole page IS the picture; all text sizes scale with its width */
+#stage {
+  position: relative; width: min(1200px, 100%); aspect-ratio: 16 / 9;
+  container-type: inline-size; background: var(--wall); overflow: hidden;
+  border-radius: 6px; font-size: clamp(.8rem, 2.1cqw, 1.6rem);
+}
+#art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#art[hidden] { display: none; }
+
+/* paper labels sit on the picture */
+#text, #thought, button.choice, #next {
+  position: absolute; margin: 0; background: var(--paper);
+  border: .18em solid var(--bark); border-radius: .8em; padding: .5em .8em;
+  line-height: 1.35;
+}
+#text { z-index: 2; }
+#text .aside { display: block; margin-top: .5em; font-style: italic; }
+#thought { z-index: 4; max-width: 32%; font-style: italic; }
+#text[hidden],#thought[hidden], #next[hidden], #choices[hidden] { display: none; }
+/* tappable objects in the illustration */
+
+.hot {
+  position: absolute; background: transparent; border: 0; padding: 0; z-index: 3;
+  border-radius: 1.2em;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c2 6 9 9 9 17a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 1 4 3 4-1-5-1-9 2-13z' fill='%23f2662b' stroke='%234b2e20' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 16 4, pointer;
+}
+.hot:focus-visible { outline: .18em dashed var(--paper); outline-offset: .1em; }
+
+#choices { position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%); width: min(50%, 46em); display: grid; gap: .5em; z-index: 3; }
+button.choice, #next, #start { font: inherit; text-align: left; cursor: pointer; color: var(--bark); }
+button.choice { position: static; }
+#next { right: 2.5%; bottom: 4%; z-index: 3; }
+button.choice:hover, #next:hover, #start:hover { background: var(--ember); color: #fff; }
+button:focus-visible { outline: .18em solid var(--ember); outline-offset: .15em; }
+
+button.choice {
+  font-size: .85em; 
+  background: #ffc58a; color: var(--bark);
+  border: .18em solid var(--bark); border-radius: 2em;
+  padding: .5em 1.4em; text-align: center;
+  box-shadow: 0 .25em 0 var(--bark);
+  transition: transform .1s, box-shadow .1s;
+}
+button.choice:hover { background: #f2662b; color: var(--bark); transform: translateY(.12em); box-shadow: 0 .13em 0 var(--bark); }
+button.choice:active { transform: translateY(.25em); box-shadow: 0 0 0 var(--bark); }
+
+
+#progress { position: absolute; left: 0; right: 0; bottom: 5%; height: 4.5em; z-index: 3; pointer-events: none; }
+#marker { position: absolute; top: 100%; left: 0; width: 4.5em; transform: translateY(-50%); transition: left .6s ease; }
+
+#note {
+  position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%);
+  width: min(80%, 40em); margin: 0; text-align: center;
+  font-size: .75em; line-height: 1.4; color: var(--bark); opacity: .85;
+}
+#text, .textbox { white-space: pre-line; }
+
+#title { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; gap: 1em; text-align: center; background: var(--wall); }
+#title[hidden] { display: none; }
+#title h1 { margin: 0; font-size: 4.5em; color: var(--ember); }
+#start { justify-self: center; background: var(--paper); border: .18em solid var(--bark); border-radius: .8em; padding: .4em 1em; font-size: 1.3em; }
+
+#choices { gap: .25em; }
+#closing {
+  position: absolute; inset: 0; z-index: 5;
+  display: grid; place-content: center; justify-items: center; gap: .9em;
+  text-align: center; padding: 0 12%; background: var(--wall);
+}
+#closing[hidden] { display: none; }
+#closing h1 { margin: 0 0 .2em; font-size: 1.5em; color: var(--ember); }
+#closing p { margin: 0; max-width: 36em; font-size: 0.75em; line-height: 1.5; color: var(--bark); }
+#again {
+  margin-top: .6em; font: inherit; font-size: .9em; cursor: pointer; color: var(--bark);
+  background: var(--paper); border: .18em solid var(--bark); border-radius: .8em; padding: .4em 1em;
+}
+#again:hover { background: var(--ember); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { #flame { animation: none; } }
+
