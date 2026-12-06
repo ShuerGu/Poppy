@@ -125,7 +125,6 @@ if (hasText) {
     nextBtn.hidden = need > 0;
   }
 
-  [scene.next, ...(scene.choices || []).map((c) => c.next)].forEach((n) => n && preloadScene(n));
 }
 
 $("start").onclick = () => {
@@ -134,4 +133,14 @@ $("start").onclick = () => {
 };
 
 $("again").onclick = () => location.reload();
-PRELOAD.forEach((f) => { new Image().src = "images/" + f; });
+
+const imageCache = [];
+function preload(file) {
+  const i = new Image();
+  i.src = "images/" + file;
+  imageCache.push(i);   // keeps the download alive
+}
+window.addEventListener("load", () => {
+  Object.values(STORY.scenes).forEach((s) => typeof s.image === "string" && preload(s.image));
+  (typeof PRELOAD !== "undefined" ? PRELOAD : []).forEach(preload);
+});
