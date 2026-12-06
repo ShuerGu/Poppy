@@ -2,12 +2,16 @@
 const $ = (id) => document.getElementById(id);
 const art = $("art"), textEl = $("text"), choicesEl = $("choices"), nextBtn = $("next");
 const hotEl = $("hotspots"), thoughtEl = $("thought"), flameEl = $("flame"), marker = $("marker");
-
+const PRELOAD = ["closer.png", "corner.png"];
 const state = { flame: 3, answers: {} };
 const pick = (v) => (typeof v === "function" ? v(state.answers) : v);
 const sceneIds = Object.keys(STORY.scenes);
 let sound = null;
 let ambient = null, ambientFile = null;
+function preloadScene(id) {
+  const s = STORY.scenes[id];
+  if (s && typeof s.image === "string") new Image().src = "images/" + s.image;
+}
 
 function setFlame(delta) {
   state.flame = Math.max(1, Math.min(5, state.flame + delta));
@@ -120,6 +124,8 @@ if (hasText) {
     nextBtn.onclick = () => showScene(scene.next);
     nextBtn.hidden = need > 0;
   }
+
+  [scene.next, ...(scene.choices || []).map((c) => c.next)].forEach((n) => n && preloadScene(n));
 }
 
 $("start").onclick = () => {
@@ -128,3 +134,4 @@ $("start").onclick = () => {
 };
 
 $("again").onclick = () => location.reload();
+PRELOAD.forEach((f) => { new Image().src = "images/" + f; });
